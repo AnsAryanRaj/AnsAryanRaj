@@ -109,11 +109,16 @@ async function getProfileData() {
     }
     const entries = Object.entries(languageBytes).sort((a,b) => b[1] - a[1]);
     const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
-    const top = entries.slice(0, 4);
+
+    // Show the six most-used languages and combine the remaining bytes as Other.
+    const top = entries.slice(0, 6);
     const topBytes = top.reduce((sum, [, bytes]) => sum + bytes, 0);
     if (total > 0 && total > topBytes) top.push(["Other", total - topBytes]);
-    // Largest-remainder allocation ensures the displayed matrix contains exactly 100 cells.
-    const raw = top.map(([name, bytes]) => ({ name, exact: bytes / total * 100 }));
+
+    // Largest-remainder allocation ensures displayed percentages total exactly 100.
+    const raw = total > 0
+      ? top.map(([name, bytes]) => ({ name, exact: bytes / total * 100 }))
+      : [];
     let assigned = 0;
     const shares = raw.map(x => {
       const base = Math.floor(x.exact);
@@ -240,57 +245,99 @@ function makeStats(stats) {
 }
 
 function makeLanguages(stats) {
-  const colors = ["#e5bd42","#397fba","#50a78c","#9c6bb5","#d46c56"];
-  const langs = stats.languages.length ? stats.languages : [{name:"No language data",count:100}];
-  let content = `${txt(42,55,"04  /  LANGUAGE MATRIX",20,C.red,'font-family="monospace" letter-spacing="3"')}
-  ${txt(42,88,"100 squares based on GitHub language byte counts.",14,C.muted)}`;
+  const colors = [
+    "#e5bd42",
+    "#397fba",
+    "#50a78c",
+    "#9c6bb5",
+    "#d46c56",
+    "#36a8a2",
+    "#8a7652"
+  ];
+
+  const langs = stats.languages.length
+    ? stats.languages.slice(0, 7)
+    : [{ name: "No language data", count: 100 }];
+
+  let content = `
+    ${txt(42,55,"04  /  LANGUAGE DISTRIBUTION",20,C.red,'font-family="monospace" letter-spacing="3"')}
+    ${txt(42,88,"Based on GitHub language byte counts across public, non-fork repositories.",14,C.muted)}
+    ${txt(55,128,"100-PIXEL LANGUAGE MATRIX",13,C.muted,'letter-spacing="1"')}
+    ${txt(390,128,"LANGUAGE BREAKDOWN",13,C.muted,'letter-spacing="1"')}
+  `;
+
+  // 10 x 10 matrix. Each square represents one percentage point.
   let cursor = 0;
-  for (let k=0;k<langs.length;k++) {
-    for (let j=0;j<langs[k].count && cursor<100;j++,cursor++) {
-      const x=45+(cursor%20)*24, y=125+Math.floor(cursor/20)*24;
-      content += px(x,y,colors[k%colors.length],cursor*.025,17);
+  for (let k = 0; k < langs.length; k++) {
+    for (let j = 0; j < langs[k].count && cursor < 100; j++, cursor++) {
+      const x = 55 + (cursor % 10) * 25;
+      const y = 150 + Math.floor(cursor / 10) * 25;
+      content += px(x, y, colors[k % colors.length], cursor * 0.012, 17);
     }
   }
-  while(cursor<100) {
-    const x=45+(cursor%20)*24, y=125+Math.floor(cursor/20)*24;
-    content += px(x,y,C.empty,cursor*.025,17); cursor++;
+
+  while (cursor < 100) {
+    const x = 55 + (cursor % 10) * 25;
+    const y = 150 + Math.floor(cursor / 10) * 25;
+    content += px(x, y, C.empty, cursor * 0.012, 17);
+    cursor++;
   }
-  langs.forEach((lang,i) => {
-    content += txt(565,145+i*36,`${lang.name}  ${lang.count}%`,16,colors[i%colors.length]);
-  });
-  return root(1200,300,content,"GitHub language byte percentage matrix");
-}
 
+  // Readable labels and proportional bars, with enough vertical spacing.
+  langs.forEach((lang, i) => {
+    const y = 157 + i * 39;
+    const color = colors[i % colors.length];
+    const barWidth = Math.max(0, lang.count / 100 * 650);
+
+    content += `
+      ${txt(390,y,lang.name,16,C.ink,'font-family="monospace" font-weight="bold"')}
+      ${txt(1035,y,`${lang.count}%`,16,color,'font-family="monospace" font-weight="bold"')}
+      <rect x="390" y="${y + 9}" width="650" height="8" rx="3" fill="${C.empty}"/>
+      <rect x="390" y="${y + 9}" width="${barWidth}" height="8" rx="3" fill="${color}"/>
+    `;
+  });
+
+  return root(1200, 465, content, "GitHub language distribution and 100 pixel matrix");
+}
 function makeProjects() {
-  let content = `${txt(42,55,"05  /  SELECTED PROJECTS",20,C.red,'font-family="monospace" letter-spacing="3"')}
-  ${txt(42,88,"Things I have been building.",14,C.muted)}`;
-  projects.forEach((p,i) => {
-    const x=45+(i%2)*560, y=115+Math.floor(i/2)*135;
-    content += `<a href="${p.url}"><g class="line" style="animation-delay:${i*.5}s">
-      <rect x="${x}" y="${y}" width="520" height="112" rx="8" fill="${C.panel}" stroke="${C.border}"/>
-      <rect x="${x+18}" y="${y+20}" width="12" height="72" fill="${C.red}"/>
-      ${txt(x+52,y+39,p.name,16,C.ink,'font-family="monospace" font-weight="bold"')}
-      ${txt(x+52,y+64,p.desc,13,C.muted)}
-      ${txt(x+52,y+88,p.tech,11,C.green)}
-      ${txt(x+470,y+65,"↗",22,C.red)}
-      </g></a>`;
-    if (p.demo) content += `<a href="${p.demo}">${txt(x+360,y+103,"LIVE DEMO ↗",10,C.green,'font-weight="bold"')}</a>`;
+  let content = `
+    ${txt(42,55,"05  /  SELECTED PROJECTS",20,C.red,'font-family="monospace" letter-spacing="3"')}
+    ${txt(42,88,"A selection of software, monitoring and GIS work.",14,C.muted)}
+  `;
+
+  projects.forEach((p, i) => {
+    const x = 45 + (i % 2) * 560;
+    const y = 115 + Math.floor(i / 2) * 135;
+
+    content += `
+      <g class="line" style="animation-delay:${i * 0.5}s">
+        <rect x="${x}" y="${y}" width="520" height="112"
+          rx="8" fill="${C.panel}" stroke="${C.border}"/>
+        <rect x="${x+18}" y="${y+20}" width="12" height="72" fill="${C.red}"/>
+        ${txt(x+52,y+39,p.name,16,C.ink,'font-family="monospace" font-weight="bold"')}
+        ${txt(x+52,y+64,p.desc,13,C.muted)}
+        ${txt(x+52,y+88,p.tech,11,C.green)}
+        ${txt(x+470,y+65,"↗",22,C.red)}
+      </g>
+    `;
   });
-  return root(1200,400,content,"Selected projects with repository and live demo links");
-}
 
+  return root(1200, 400, content, "Selected software and GIS projects");
+}
 function makeFooter() {
-  let content = `${txt(42,55,"06  /  CONNECTIONS",20,C.red,'font-family="monospace" letter-spacing="3"')}
-  ${txt(42,105,"LET'S BUILD SOMETHING.",34,C.ink,'font-family="monospace" font-weight="bold"')}
-  ${txt(42,150,"GITHUB  /  LINKEDIN  /  EMAIL",15,C.green,'letter-spacing="3"')}
-  ${txt(42,230,"BUILDING. LEARNING. IMPROVING. ONE COMMIT AT A TIME.",14,C.muted,'letter-spacing="1"')}`;
-  for(let i=0;i<50;i++) content += px(42+i*21,270,i<35?C.red:C.empty,i*.06,13);
-  content += `<a href="https://github.com/${USER}">${txt(42,325,"GITHUB",15,C.ink)}</a>
-  <a href="https://www.linkedin.com/in/aryan-raj-btech">${txt(180,325,"LINKEDIN",15,C.ink)}</a>
-  <a href="mailto:ansaryanpratap14@gmail.com">${txt(360,325,"EMAIL",15,C.ink)}</a>`;
-  return root(1200,360,content,"Connect with Aryan Raj");
-}
+  let content = `
+    ${txt(42,55,"06  /  CONNECTIONS",20,C.red,'font-family="monospace" letter-spacing="3"')}
+    ${txt(42,105,"LET'S BUILD SOMETHING.",34,C.ink,'font-family="monospace" font-weight="bold"')}
+    ${txt(42,150,"GITHUB  /  LINKEDIN  /  EMAIL",15,C.green,'letter-spacing="3"')}
+    ${txt(42,230,"BUILDING. LEARNING. IMPROVING. ONE COMMIT AT A TIME.",14,C.muted,'letter-spacing="1"')}
+  `;
 
+  for (let i = 0; i < 50; i++) {
+    content += px(42 + i * 21, 270, i < 35 ? C.red : C.empty, i * 0.06, 13);
+  }
+
+  return root(1200, 310, content, "Connect with Aryan Raj");
+}
 async function write(name,svg) {
   await fs.writeFile(path.join(OUT,name),svg,"utf8");
   console.log(`Generated assets/${name}`);
