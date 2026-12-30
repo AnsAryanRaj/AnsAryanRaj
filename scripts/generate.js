@@ -66,11 +66,15 @@ function root(w, h, content, title = "Aryan Raj - Pixel Profile") {
 <rect width="100%" height="100%" rx="18" fill="${C.bg}"/>
 ${content}</svg>`;
 }
-function txt(x, y, value, size = 18, color = C.ink, extra = "") {
-  return `<text x="${x}" y="${y}" fill="${color}" font-family="Arial,sans-serif" font-size="${size}" ${extra}>${esc(value)}</text>`;
-}
-function px(x, y, color, delay = 0, size = 7) {
+function px(x, y, color, delay = 0, size = 5.5) {
   return `<rect class="pixel" x="${x}" y="${y}" width="${size}" height="${size}" fill="${color}" style="animation-delay:${delay}s"/>`;
+}
+function txt(x, y, value, size = 18, color = C.ink, extra = "") {
+  const fontFamily = extra.includes("font-family=")
+    ? ""
+    : 'font-family="Arial,sans-serif"';
+
+  return `<text x="${x}" y="${y}" fill="${color}" ${fontFamily} font-size="${size}" ${extra}>${esc(value)}</text>`;
 }
 
 async function api(url) {

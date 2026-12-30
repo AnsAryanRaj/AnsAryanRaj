@@ -8,7 +8,7 @@
 @keyframes pulse { from{opacity:.35} to{opacity:1} }
 </style>
 <rect width="100%" height="100%" rx="18" fill="#f7f4f0"/>
-<text x="42" y="55" fill="#c43b4b" font-family="Arial,sans-serif" font-size="20" font-family="monospace" letter-spacing="3">01  /  ABOUT ME</text>
+<text x="42" y="55" fill="#c43b4b"  font-size="20" font-family="monospace" letter-spacing="3">01  /  ABOUT ME</text>
   <text x="42" y="88" fill="#786d6c" font-family="Arial,sans-serif" font-size="14" >A little about what I build and learn.</text>
   <path d="M55 120 V330" stroke="#e4a0a5" stroke-width="3" stroke-dasharray="5 7"/><g class="line" style="animation-delay:0s"><rect x="47" y="131" width="16" height="16" fill="#c43b4b"/>
     <text x="82" y="145" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Computer Science student passionate about software.</text><text x="1080" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >01</text></g><g class="line" style="animation-delay:0.7s"><rect x="47" y="174" width="16" height="16" fill="#c43b4b"/>
