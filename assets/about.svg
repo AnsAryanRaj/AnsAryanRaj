@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">
+<title>About me</title><style>
+.pixel { opacity:.04; animation: build 11s infinite; }
+@keyframes build { 0%,5%{opacity:.04} 34%,68%{opacity:1} 90%,100%{opacity:.04} }
+.line { opacity:.08; animation: appear 10s infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes appear { 0%,8%{opacity:.08;transform:translateY(7px)} 30%,76%{opacity:1;transform:translateY(0)} 94%,100%{opacity:.08} }
+.pulse { animation:pulse 1.8s ease-in-out infinite alternate; }
+@keyframes pulse { from{opacity:.35} to{opacity:1} }
+</style>
+<rect width="100%" height="100%" rx="18" fill="#f7f4f0"/>
+<text x="42" y="55" fill="#c43b4b" font-family="Arial,sans-serif" font-size="20" font-family="monospace" letter-spacing="3">01  /  ABOUT ME</text>
+  <text x="42" y="88" fill="#786d6c" font-family="Arial,sans-serif" font-size="14" >A little about what I build and learn.</text>
+  <path d="M55 120 V330" stroke="#e4a0a5" stroke-width="3" stroke-dasharray="5 7"/><g class="line" style="animation-delay:0s"><rect x="47" y="131" width="16" height="16" fill="#c43b4b"/>
+    <text x="82" y="145" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Computer Science student passionate about software.</text><text x="1080" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >01</text></g><g class="line" style="animation-delay:0.7s"><rect x="47" y="174" width="16" height="16" fill="#c43b4b"/>
+    <text x="82" y="188" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Building full-stack applications and backend systems.</text><text x="1080" y="188" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >02</text></g><g class="line" style="animation-delay:1.4s"><rect x="47" y="217" width="16" height="16" fill="#c43b4b"/>
+    <text x="82" y="231" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Learning C++, Data Structures and Algorithms.</text><text x="1080" y="231" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >03</text></g><g class="line" style="animation-delay:2.0999999999999996s"><rect x="47" y="260" width="16" height="16" fill="#c43b4b"/>
+    <text x="82" y="274" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Exploring AI, GIS and satellite-based monitoring.</text><text x="1080" y="274" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >04</text></g><g class="line" style="animation-delay:2.8s"><rect x="47" y="303" width="16" height="16" fill="#c43b4b"/>
+    <text x="82" y="317" fill="#30262a" font-family="Arial,sans-serif" font-size="17" >Interested in DevOps, cloud and practical engineering.</text><text x="1080" y="317" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" >05</text></g></svg>

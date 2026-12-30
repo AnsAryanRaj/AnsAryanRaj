@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330">
+<title>Live GitHub statistics</title><style>
+.pixel { opacity:.04; animation: build 11s infinite; }
+@keyframes build { 0%,5%{opacity:.04} 34%,68%{opacity:1} 90%,100%{opacity:.04} }
+.line { opacity:.08; animation: appear 10s infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes appear { 0%,8%{opacity:.08;transform:translateY(7px)} 30%,76%{opacity:1;transform:translateY(0)} 94%,100%{opacity:.08} }
+.pulse { animation:pulse 1.8s ease-in-out infinite alternate; }
+@keyframes pulse { from{opacity:.35} to{opacity:1} }
+</style>
+<rect width="100%" height="100%" rx="18" fill="#f7f4f0"/>
+<text x="42" y="55" fill="#c43b4b" font-family="Arial,sans-serif" font-size="20" font-family="monospace" letter-spacing="3">03  /  GITHUB STATS</text>
+  <text x="42" y="88" fill="#786d6c" font-family="Arial,sans-serif" font-size="14" >Live public account data.</text><text x="55" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">PUBLIC REPOS</text>
+    <text x="55" y="210" fill="#30262a" font-family="Arial,sans-serif" font-size="48" font-family="monospace" font-weight="bold">21</text>
+    <rect class="pixel" x="55" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0s"/><rect class="pixel" x="70" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.12s"/><rect class="pixel" x="85" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.24s"/><rect class="pixel" x="100" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.36s"/><rect class="pixel" x="115" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.48s"/><rect class="pixel" x="130" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.6s"/><rect class="pixel" x="145" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.72s"/><rect class="pixel" x="160" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.84s"/><rect class="pixel" x="175" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.96s"/><rect class="pixel" x="190" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:1.08s"/><rect class="pixel" x="205" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:1.2s"/><rect class="pixel" x="220" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:1.3199999999999998s"/><text x="340" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">TOTAL STARS</text>
+    <text x="340" y="210" fill="#30262a" font-family="Arial,sans-serif" font-size="48" font-family="monospace" font-weight="bold">5</text>
+    <rect class="pixel" x="340" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0s"/><rect class="pixel" x="355" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.12s"/><rect class="pixel" x="370" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.24s"/><rect class="pixel" x="385" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.36s"/><rect class="pixel" x="400" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.48s"/><text x="625" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">FOLLOWERS</text>
+    <text x="625" y="210" fill="#30262a" font-family="Arial,sans-serif" font-size="48" font-family="monospace" font-weight="bold">1</text>
+    <rect class="pixel" x="625" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0s"/><text x="910" y="145" fill="#786d6c" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">FOLLOWING</text>
+    <text x="910" y="210" fill="#30262a" font-family="Arial,sans-serif" font-size="48" font-family="monospace" font-weight="bold">2</text>
+    <rect class="pixel" x="910" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0s"/><rect class="pixel" x="925" y="255" width="10" height="10" fill="#c43b4b" style="animation-delay:0.12s"/></svg>
